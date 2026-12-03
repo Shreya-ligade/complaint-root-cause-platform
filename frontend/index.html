@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Root Cause Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Complaint Root Cause Platform</h1>
+        <p>AI-Based Complaint Management System</p>
+    </header>
+
+    <main>
+
+        <!-- LOGIN SECTION -->
+        <section id="loginSection" class="container">
+            <h2>Login</h2>
+
+            <form id="loginForm">
+                <label>Email</label>
+                <input type="email" id="email" required
+                       placeholder="Enter your email">
+
+                <label>Password</label>
+                <input type="password" id="password" required
+                       placeholder="Enter your password">
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p id="loginMessage"></p>
+
+            <p>
+                Don't have an account?
+                <a href="#" id="showRegister">Register here</a>
+            </p>
+        </section>
+
+
+        <!-- REGISTRATION SECTION -->
+        <section id="registerSection" class="container"
+                 style="display:none;">
+
+            <h2>Create Account</h2>
+
+            <form id="registerForm">
+
+                <label>Full Name</label>
+                <input type="text" id="registerName"
+                       placeholder="Enter your name"
+                       minlength="2" required>
+
+                <label>Email</label>
+                <input type="email" id="registerEmail"
+                       placeholder="Enter your email"
+                       required>
+
+                <label>Password</label>
+                <input type="password" id="registerPassword"
+                       placeholder="Minimum 8 characters"
+                       minlength="8" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <p id="registerMessage"></p>
+
+            <p>
+                Already have an account?
+                <a href="#" id="showLogin">Login here</a>
+            </p>
+        </section>
+
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" style="display:none;">
+
+            <h2>Dashboard</h2>
+
+            <div class="dashboard-actions">
+                <button id="refreshBtn">Refresh Dashboard</button>
+                <button id="logoutBtn">Logout</button>
+            </div>
+
+            <p id="dashboardMessage"></p>
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <h3>Total Complaints</h3>
+                    <h2 id="totalComplaints">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Open Complaints</h3>
+                    <h2 id="openComplaints">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Root Causes</h3>
+                    <h2 id="rootCauseCount">0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT COMPLAINT -->
+            <div class="container">
+
+                <h2>Submit a Complaint</h2>
+
+                <form id="complaintForm">
+
+                    <label>Complaint Title</label>
+                    <input type="text" id="complaintTitle"
+                           placeholder="Enter complaint title"
+                           required>
+
+                    <label>Complaint Description</label>
+                    <textarea id="description"
+                              placeholder="Describe your complaint"
+                              required></textarea>
+
+                    <label>Category</label>
+                    <select id="category">
+                        <option value="">Select Category</option>
+                        <option value="Product">Product</option>
+                        <option value="Delivery">Delivery</option>
+                        <option value="Service">Service</option>
+                        <option value="Payment">Payment</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button type="submit">Submit Complaint</button>
+
+                </form>
+
+                <p id="complaintMessage"></p>
+
+            </div>
+
+
+            <!-- COMPLAINT HISTORY -->
+            <div class="container">
+
+                <h2>Complaint History</h2>
+
+                <button id="loadComplaintsBtn">
+                    Load Complaints
+                </button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaintsBody">
+                    </tbody>
+                </table>
+
+            </div>
+
+
+            <!-- AI ANALYSIS -->
+            <div class="container">
+
+                <h2>AI Root Cause Analysis</h2>
+
+                <button id="analysisBtn">
+                    Run Analysis
+                </button>
+
+                <p id="analysisMessage"></p>
+
+                <div id="analysisResults"></div>
+
+            </div>
+
+
+            <!-- EXPORT -->
+            <div class="container">
+
+                <h2>Export Complaints</h2>
+
+                <button id="exportBtn">
+                    Export Complaints CSV
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LOGIN AND REGISTER SWITCHING -->
+    <script>
+        document.getElementById("showRegister")
+            .addEventListener("click", function(e) {
+
+                e.preventDefault();
+
+                document.getElementById("loginSection")
+                    .style.display = "none";
+
+                document.getElementById("registerSection")
+                    .style.display = "block";
+            });
+
+
+        document.getElementById("showLogin")
+            .addEventListener("click", function(e) {
+
+                e.preventDefault();
+
+                document.getElementById("registerSection")
+                    .style.display = "none";
+
+                document.getElementById("loginSection")
+                    .style.display = "block";
+            });
+    </script>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+
